@@ -1,0 +1,184 @@
+:root {
+    --dark: #050505;
+    --accent: #0066ff;
+    --glass: rgba(255, 255, 255, 0.03);
+    --text-muted: #a1a1a1;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+
+body { background-color: var(--dark); color: white; overflow-x: hidden; }
+
+.container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+/* Navbar */
+.navbar { display: flex; justify-content: space-between; align-items: center; padding: 25px 5%; position: fixed; width: 100%; z-index: 100; background: rgba(5, 5, 5, 0.85); backdrop-filter: blur(15px); border-bottom: 1px solid #111; }
+.logo { font-size: 24px; font-weight: 800; letter-spacing: -1px; }
+.logo span { color: var(--accent); }
+.nav-links { display: flex; list-style: none; }
+.nav-links li a { color: var(--text-muted); text-decoration: none; margin: 0 15px; font-size: 14px; transition: 0.3s; }
+.nav-links li a:hover { color: white; }
+.cta-nav { background: white; padding: 10px 20px; border-radius: 4px; font-weight: 600; border: none; cursor: pointer; }
+
+/* Hero Section */
+.hero-section { height: 100vh; display: flex; align-items: center; background: radial-gradient(circle at 80% 20%, #111, #050505); }
+.mini-title { color: var(--accent); font-weight: 600; text-transform: uppercase; letter-spacing: 2px; font-size: 11px; margin-bottom: 15px; }
+.hero-text h1 { font-size: clamp(40px, 8vw, 80px); font-weight: 800; line-height: 1; margin-bottom: 25px; }
+.hero-text h1 span { color: var(--text-muted); }
+.sub-text { font-size: 18px; color: var(--text-muted); max-width: 600px; margin-bottom: 40px; }
+.btn-primary { background: var(--accent); color: white; padding: 16px 35px; border: none; font-weight: 600; cursor: pointer; border-radius: 4px; margin-right: 15px; }
+.btn-secondary { background: transparent; color: white; border: 1px solid #333; padding: 16px 35px; font-weight: 600; cursor: pointer; border-radius: 4px; transition: 0.3s; }
+
+/* Services Section */
+.services-section { padding: 100px 0; background: #070707; }
+.section-top { text-align: center; margin-bottom: 70px; }
+.section-top h2 { font-size: 36px; margin-bottom: 10px; }
+.section-top p { color: var(--text-muted); }
+
+.services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+.card { background: var(--glass); padding: 45px; border-radius: 12px; border: 1px solid #151515; transition: 0.4s; }
+.card:hover { border-color: var(--accent); background: rgba(0, 102, 255, 0.05); transform: translateY(-5px); }
+.icon-box { color: var(--accent); font-weight: 800; font-size: 24px; margin-bottom: 20px; }
+.card h3 { margin-bottom: 15px; font-size: 20px; letter-spacing: -0.5px; }
+.card p { color: var(--text-muted); font-size: 15px; line-height: 1.6; }
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .nav-links, .cta-nav { display: none; }
+    .hero-text h1 { font-size: 42px; }
+    .btn-group { display: flex; flex-direction: column; gap: 10px; }
+    .btn-primary, .btn-secondary { width: 100%; margin: 0; }
+}
+/* Contact Section Styling */
+.contact-section { padding: 100px 0; background: var(--dark); border-top: 1px solid #111; }
+.contact-box { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+
+.contact-info h2 { font-size: 48px; font-weight: 800; line-height: 1.2; margin-bottom: 20px; }
+.contact-info h2 span { color: var(--accent); }
+.contact-info p { color: var(--text-muted); font-size: 18px; margin-bottom: 30px; }
+
+.contact-form { display: flex; flex-direction: column; gap: 15px; }
+.contact-form input, .contact-form textarea {
+    background: #111;
+    border: 1px solid #222;
+    padding: 15px;
+    color: white;
+    border-radius: 5px;
+    font-size: 15px;
+    outline: none;
+}
+.contact-form input:focus, .contact-form textarea:focus { border-color: var(--accent); }
+
+/* Footer Styling */
+footer { padding: 60px 0; border-top: 1px solid #111; background: #050505; text-align: center; }
+.footer-content { display: flex; flex-direction: column; align-items: center; gap: 20px; }
+.footer-logo { font-size: 24px; font-weight: 800; }
+.footer-logo span { color: var(--accent); }
+.footer-content p { color: var(--text-muted); font-size: 14px; }
+.social-links a { color: var(--accent); text-decoration: none; margin: 0 10px; font-size: 14px; font-weight: 600; }
+
+/* Mobile Fix for Contact Form */
+@media (max-width: 768px) {
+    .contact-box { grid-template-columns: 1fr; gap: 40px; text-align: center; }
+    .contact-info h2 { font-size: 32px; }
+}
+/* Why Us Section */
+.why-us { padding: 100px 0; background: #050505; }
+.why-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 50px; align-items: center; }
+.why-text h2 { font-size: 40px; margin-bottom: 20px; }
+.why-text h2 span { color: var(--accent); }
+.points { margin-top: 30px; }
+.point { margin-bottom: 15px; color: var(--text-muted); font-size: 16px; }
+
+.stats-box { display: grid; grid-template-columns: 1fr; gap: 20px; }
+.stat { background: var(--glass); padding: 40px; border-radius: 12px; text-align: center; border: 1px solid #111; }
+.stat h3 { font-size: 40px; color: var(--accent); margin-bottom: 5px; }
+
+/* Process Section */
+.process-section { padding: 100px 0; background: #080808; text-align: center; }
+.process-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; margin-top: 50px; }
+.step { padding: 40px; background: var(--glass); border-radius: 12px; position: relative; }
+.step span { font-size: 50px; font-weight: 800; color: rgba(0, 102, 255, 0.1); position: absolute; top: 10px; left: 20px; }
+.step h4 { font-size: 22px; margin-bottom: 15px; position: relative; }
+.step p { color: var(--text-muted); position: relative; }
+
+/* Mobile Adjustment */
+@media (max-width: 768px) {
+    .why-grid { grid-template-columns: 1fr; text-align: center; }
+}
+/* Portfolio Styling */
+.portfolio-section { padding: 100px 0; background: #050505; }
+.portfolio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 50px; }
+
+.portfolio-item {
+    background: var(--glass);
+    border: 1px solid #111;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: 0.4s;
+}
+
+.portfolio-item:hover { transform: scale(1.02); border-color: var(--accent); }
+
+.p-image {
+    height: 200px;
+    background: #111;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 60px;
+}
+
+.p-info { padding: 25px; }
+.p-info h4 { font-size: 20px; margin-bottom: 10px; color: white; }
+.p-info p { color: var(--text-muted); font-size: 14px; }
+
+/* Mobile optimization */
+@media (max-width: 768px) {
+    .portfolio-grid { grid-template-columns: 1fr; }
+}
+/* WhatsApp Floating Button */
+.whatsapp-float {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background-color: #25d366;
+    color: #FFF;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    padding: 10px 20px;
+    z-index: 1000;
+    text-decoration: none;
+    box-shadow: 0 10px 25px rgba(37, 211, 102, 0.3);
+    transition: 0.3s;
+}
+
+.whatsapp-float:hover {
+    transform: translateY(-5px);
+    background-color: #20ba5a;
+}
+
+.wa-icon img {
+    width: 30px;
+    height: 30px;
+    display: block;
+}
+
+.whatsapp-float span {
+    margin-left: 10px;
+    font-weight: 600;
+    font-size: 15px;
+}
+
+/* Phone par sirf Icon dikhe (Text hide ho jaye) */
+@media (max-width: 768px) {
+    .whatsapp-float {
+        padding: 15px;
+        bottom: 20px;
+        right: 20px;
+    }
+    .whatsapp-float span {
+        display: none;
+    }
+}
